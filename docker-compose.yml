@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./vouchers.db:/app/vouchers.db # Persist DB outside container
+    environment:
+      - NODE_ENV=production
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80" # Map host 8080 to container 80 (nginx)
+    depends_on:
+      - backend
